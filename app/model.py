@@ -36,7 +36,7 @@ class NerModel:
             "token-classification",
             model=model,
             tokenizer=tokenizer,
-            aggregation_strategy="simple",
+            aggregation_strategy="first", # word-level: label of the first sub-token of each word
             device=device,
         )
         self.model_id = model_id
