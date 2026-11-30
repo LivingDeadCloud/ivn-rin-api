@@ -42,7 +42,7 @@ cd ivn-rin-api
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-fastapi dev main.py
+fastapi dev app/main.py
 ```
 
 The model (~440 MB) is downloaded from Hugging Face on the first start, then cached.
@@ -93,6 +93,20 @@ curl http://127.0.0.1:8000/health
 |---|---|
 | `422` | Missing, empty or blank `text`, or longer than 5,000 characters |
 | `500` | Unexpected model failure |
+
+## Configuration
+
+Settings are read from environment variables (or a `.env` file, see `.env.example`):
+
+| Variable | Default | Description |
+|---|---|---|
+| `NER_HF_MODEL_ID` | `IVN-RIN/<model-name>` | Hugging Face model to serve |
+| `NER_DEVICE` | `cpu` | Device for inference |
+| `NER_MAX_TEXT_CHARS` | `5000` | Maximum input length (characters) |
+| `NER_STRIDE` | `128` | Token overlap between windows for long texts |
+| `NER_LOG_LEVEL` | `INFO` | Logging level |
+
+Logs contain only request sizes and timings, never the input text.
 
 ## Tech stack
 
