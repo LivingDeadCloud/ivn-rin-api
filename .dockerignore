@@ -1,0 +1,9 @@
+.venv/
+.git/
+scratch/
+**/__pycache__/
+*.pyc
+.env*
+Dockerfile
+.dockerignore
+README.md
