@@ -86,7 +86,7 @@ curl http://127.0.0.1:8000/health
 Response:
 
 ```json
-{"status": "ok", "model": "IVN-RIN/<model-name>"}
+{"status": "ok", "model": "IVN-RIN/MedPsyNIT"}
 ```
 
 ### Errors
