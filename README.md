@@ -51,6 +51,18 @@ The API is available at `http://127.0.0.1:8000`, the interactive documentation a
 
 ## Usage
 
+### Health check
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+Response:
+
+```json
+{"status": "ok", "model": "IVN-RIN/MedPsyNIT"}
+```
+
 ### Extract entities
 
 ```bash
@@ -76,18 +88,6 @@ Response:
 ```
 
 `start` and `end` are character offsets in the input text: `text[start:end]` is the entity.
-
-### Health check
-
-```bash
-curl http://127.0.0.1:8000/health
-```
-
-Response:
-
-```json
-{"status": "ok", "model": "IVN-RIN/MedPsyNIT"}
-```
 
 ### Errors
 
