@@ -77,9 +77,9 @@ Response:
 {
   "entities": [
     {
-      "label": "TRATTAMENTO FARMACOLOGICO (B)",
+      "label": "TRATTAMENTO FARMACOLOGICO",
       "text": "paracetamolo",
-      "score": 0.9258,
+      "score": 0.9711,
       "start": 38,
       "end": 50
     }
