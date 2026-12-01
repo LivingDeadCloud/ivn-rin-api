@@ -60,6 +60,13 @@ docker compose logs -f           # follow the logs
 docker compose down              # stop and remove
 ```
 
+Without Compose:
+
+```bash
+docker build -t ivn-rin-api .
+docker run --rm -p 8000:8000 ivn-rin-api
+```
+
 Configuration is in `compose.yaml` (`environment:` section), see [Configuration](#configuration).
 
 ## Usage
@@ -115,7 +122,7 @@ Settings are read from environment variables (or a `.env` file, see `.env.exampl
 
 | Variable | Default | Description |
 |---|---|---|
-| `NER_HF_MODEL_ID` | `IVN-RIN/<model-name>` | Hugging Face model to serve |
+| `NER_HF_MODEL_ID` | `IVN-RIN/MedPsyNIT` | Hugging Face model to serve |
 | `NER_DEVICE` | `cpu` | Device for inference |
 | `NER_MAX_TEXT_CHARS` | `5000` | Maximum input length (characters) |
 | `NER_STRIDE` | `128` | Token overlap between windows for long texts |
@@ -125,12 +132,12 @@ Logs contain only request sizes and timings, never the input text.
 
 ## Tech stack
 
-Python, FastAPI, Pydantic, Hugging Face Transformers, PyTorch (CPU).
+Python, FastAPI, Pydantic, Hugging Face Transformers, PyTorch (CPU), Docker, Docker Compose.
 
 ## Roadmap
 
 - [x] REST API around the model, with validation, error handling and health check
-- [ ] Docker image
+- [x] Docker image
 - [ ] Tests (`pytest`) and CI with GitHub Actions
 - [ ] Deployment on AWS (ECR, ECS Fargate)
 - [ ] Experiment tracking and model registry with MLflow

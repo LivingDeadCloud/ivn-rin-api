@@ -3,6 +3,7 @@ import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 
 from app.config import settings
 from app.model import NerModel
@@ -25,6 +26,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="IVN-RIN NER API", lifespan=lifespan)
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    # Visitors opening the base URL land on the interactive docs
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
