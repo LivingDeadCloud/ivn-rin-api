@@ -49,6 +49,19 @@ The model (~440 MB) is downloaded from Hugging Face on the first start, then cac
 
 The API is available at `http://127.0.0.1:8000`, the interactive documentation at `http://127.0.0.1:8000/docs`.
 
+## Run with Docker
+
+The image includes the model, so the container starts without network access to Hugging Face.
+
+```bash
+docker compose up --build -d     # build and start in the background
+docker compose ps                # status, including the health check
+docker compose logs -f           # follow the logs
+docker compose down              # stop and remove
+```
+
+Configuration is in `compose.yaml` (`environment:` section), see [Configuration](#configuration).
+
 ## Usage
 
 ### Health check

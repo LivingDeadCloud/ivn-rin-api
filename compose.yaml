@@ -1,0 +1,26 @@
+services:
+  api:
+    # Build the image from the Dockerfile in this folder, and tag it
+    build: .
+    image: ivn-rin-api
+
+    # Same as "docker run -p 8000:8000"
+    ports:
+      - "8000:8000"
+
+    # Same as "docker run -e ...": configuration without rebuilding
+    environment:
+      NER_LOG_LEVEL: INFO
+      NER_MAX_TEXT_CHARS: "100"
+
+    # Docker calls /health periodically and marks the container healthy/unhealthy.
+    # The slim image has no curl, so we use Python's standard library.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    # Restart automatically if the process crashes (not after "docker compose down")
+    restart: unless-stopped

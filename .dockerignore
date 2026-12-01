@@ -7,3 +7,4 @@ scratch/
 Dockerfile
 .dockerignore
 README.md
+compose.yaml
