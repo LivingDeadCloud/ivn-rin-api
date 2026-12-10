@@ -34,7 +34,7 @@ The model is [MedPsyNIT](https://huggingface.co/IVN-RIN/MedPsyNIT), built on top
 
 ## Quick start
 
-Requirements: Python 3.10+, Linux or macOS.
+Requirements: Python 3.12, Linux or macOS.
 
 ```bash
 git clone https://github.com/LivingDeadCloud/ivn-rin-api.git
@@ -133,6 +133,19 @@ Logs contain only request sizes and timings, never the input text.
 ## Tech stack
 
 Python, FastAPI, Pydantic, Hugging Face Transformers, PyTorch (CPU), Docker, Docker Compose.
+
+## Dependencies
+
+Direct dependencies are listed in `requirements.in`. `requirements.txt` is a lock file with the exact version of
+every package, generated with [pip-tools](https://github.com/jazzband/pip-tools): Docker and local installs use it,
+so every environment is identical. To update the dependencies:
+
+```bash
+pip install pip-tools
+pip-compile --upgrade requirements.in -o requirements.txt
+```
+
+then run the tests and commit both files.
 
 ## Roadmap
 

@@ -11,7 +11,7 @@ services:
     # Same as "docker run -e ...": configuration without rebuilding
     environment:
       NER_LOG_LEVEL: INFO
-      NER_MAX_TEXT_CHARS: "100"
+      NER_MAX_TEXT_CHARS: "5000"
 
     # Docker calls /health periodically and marks the container healthy/unhealthy.
     # The slim image has no curl, so we use Python's standard library.
