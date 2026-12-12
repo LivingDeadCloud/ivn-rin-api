@@ -1,3 +1,4 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]   # where to look for tests
 pythonpath = ["."]      # so tests can "import app..."
+markers = ["model: tests that load the NER model (slow)"]
