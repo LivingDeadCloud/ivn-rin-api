@@ -8,3 +8,6 @@ Dockerfile
 .dockerignore
 README.md
 compose.yaml
+tests/
+requirements-dev.*
+pyproject.toml
